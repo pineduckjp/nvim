@@ -36,3 +36,13 @@ vim.api.nvim_create_autocmd("TermOpen", {
     vim.opt_local.sidescrolloff = 0
   end,
 })
+
+-- markdown/mdx は保存時の自動整形(prettier)を無効化する
+-- (prettier が箇条書きのタブ/インデントを書き換えてしまうため)
+-- 手動整形 (<leader>cf) は引き続き使える
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown", "mdx" },
+  callback = function()
+    vim.b.autoformat = false
+  end,
+})
